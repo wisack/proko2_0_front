@@ -18,7 +18,7 @@ import PalauteEN from './components/PalauteEN';
 import Palaute from './components/Palaute';
 import { updateCardRedux } from './reducers/groupReducer';
 //import { loadTranslations } from './utils/languages';
-import { logDOM } from '@testing-library/react';
+//import { logDOM } from '@testing-library/react';
 const App = (group) => {
   const [user, setUser] = useState(null)
   const [, userOnPage] = useState(true)  // used for refreshing components when user returns from tabbing and keeping time accurate
