@@ -1,0 +1,78 @@
+.proInfo{
+    padding :10px;
+    width: 35%;
+    margin-right: 5px;
+}
+.proInfoContainer{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.editProButton{
+    background-color: #007BFF;
+    margin: 5px 5px 0 auto;
+    max-height: 40px;
+    min-width: 70px;
+    color: white;
+    border-radius: 7px;
+    font-size: small;
+}
+.proInfoInput{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    max-width: 60vw;
+    margin-left: 10vw;
+    margin-top: 10px;
+}
+.collisionContainer{
+    margin-top: 70px;
+}
+.editUserContainer{
+    background-color: #ccc;
+    max-width: 900px;
+    width: 85vw;
+    margin: 10px auto;
+    border: 1px solid;
+    border-radius: 7px;
+    padding: 5px;
+}
+.configOptions{
+
+    width: 100%;
+    height: 400px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+}
+.form-select{
+    margin-top: 15px;
+}
+.configRow {
+  display: flex;
+  margin-top: 15px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  
+}
+.imageSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; 
+  max-width: 65%;
+}
+.config-Image{
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: rgb(000, 000, 000) 1px solid;
+    border-radius: 7px;
+    margin-top: 15px;
+}
+.config-text {
+  font-size: 0.9rem;
+  text-align: left;
+  color: #333;
+}

@@ -1,0 +1,692 @@
+
+html,
+body {
+    height: 100%;
+}
+.gray{
+    background-color: #6C757D;
+    color: #FFFFFF;
+}
+
+.lightgray{
+    background-color: #ccc;
+}
+.green{
+    background-color: green;
+}
+.blue{
+    background-color: blue;
+}
+.orange{
+    background-color: orange;
+}
+.red{
+    background-color: red;
+}
+.inlineBlock{
+    display: inline-block;
+}
+/*background colors */
+html,
+body {
+    height: 100%;
+}
+.bg_accepted{
+    background-color: green;
+}
+.bg_accepted_accessible{
+    background-color: blue;
+}
+.bg_error{
+    background-color: red;
+}
+.bg_error_accessible{
+    background-color: orange;
+}
+.suoritettu_row {
+    background-color: rgba(80, 210, 60, 0.5)
+}
+.suoritettu_row_accessible {
+    background-color: rgba(230, 90, 199, 0.5)
+}
+.ei_suoritettu_row {
+    background-color: rgba(99, 108, 236, 0.5)
+}
+.ei_suoritettu_row_accessible {
+    background-color: rgba(224, 189, 72, 0.5)
+}
+
+/* text colors */
+body {
+    height: 100%;
+}
+.text_accepted{
+    color: green;
+    font-size: smallest;
+}
+.text_accepted_accessible{
+    color: blue;
+}
+.text_error{
+    color: red;
+}
+.text_error_accessible{
+    color: orange;
+}
+
+body {
+    margin-top: 70px;
+    background: url("cool-background.png")
+                no-repeat
+                top center / 100% 100% 
+                fixed;
+    font-family: 'Open Sans', sans-serif;
+}
+.langselector{
+    margin-left: 20px;
+}
+.counterWideview{
+    display: block;
+}
+.counterMobileview{
+    display: none;
+}
+
+.ilmoitusTauluContainer{
+    padding-bottom: 100px;
+    max-width: 1000px;
+    margin: auto;
+    margin-top: 100px;
+}
+.ilmoitusTable{
+    background-color: rgb(242, 242, 242);
+    table-layout: fixed;
+    width: 100%;
+    margin-bottom:60px;
+    /* border-collapse:separate; 
+    border-spacing: 0 20px; */
+}
+.ilmoitusText{
+    word-wrap:break-word;
+}
+.ilmoitusHeader{
+    background-color: #bbc3c9;
+    height: 60px;
+    font-size: large;
+}
+
+.ilmoitusSpacer{
+    border-top: 5px solid #bbc3c9;
+}
+
+.sessionCounter{
+    align-self: center;
+    margin-right: 1vw;
+    font-weight: 600;
+    font-size: small;
+    padding:10px;
+}
+.sessionCounterInfo{
+    display: inline;
+    font-weight: 500;
+}
+.sessionRefreshButton{
+    background-color: #007BFF;
+    color:#FFFFFF;
+    margin-right: 1vw;
+    border-radius: 5px;
+    font-size: small;
+    border-width: 1px;
+}
+
+.textAreaCounter{
+    font-size: x-small;
+}
+.circularProgressContainer{
+    width: 100%;
+    max-width: 250px;
+    margin: 5px;
+    margin-top: 10px;
+}
+.circularProgressContainer h2{
+    margin-top: 10px;
+    width: 100%;
+    font-size: large;
+    text-align: center;
+}
+#baseNavBar{
+    transition: 0.2s;
+    transition-timing-function: linear;
+}
+
+
+.circularProgressCollector{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.super-aihe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.savebutton{
+    display: block;
+    margin-left: auto;
+    margin-right: 0%;
+}
+
+textarea {
+    resize: none;
+}
+
+.rootDiv {
+    margin-top: 80px;
+    padding-bottom: 100px;
+}
+
+.backbutton {
+    display: none;
+}
+
+.color-nav {
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.textarea-td {
+    padding-top: 0px;
+    border: 0;
+}
+
+textarea {
+    border: 1px solid rgba(204, 204, 204, 0.9)
+}
+
+.aiheStyle {
+    width: 40;
+}
+.text {
+    text-align: center;
+    background-color: rgb(219,229,241);
+}
+
+.react-datepicker-wrapper {
+    width: 100%;
+}
+
+.react-datepicker__input-container input {
+    padding: 0px 20px;
+    text-align: center;
+    width: 100%;
+    border: 1px solid rgba(204, 204, 204, 0.9)
+}
+
+input {
+    border: 1px solid rgba(204, 204, 204, 0.9)  
+}
+
+.occasionCol {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.occasionCol input {
+    max-width: 90%
+}
+
+.card-body {
+    padding: 30px;
+}
+
+.card-deck {
+    justify-content: center;
+}
+
+.occasion-card {
+    text-align: center;
+    max-width: 20rem;
+    min-width: 20rem;
+}
+
+.zeroPadding {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.darkPlaceholder::placeholder {
+    color: black;
+    opacity: 1;
+    width: 40%
+}
+
+.react-confirm-alert-body {
+    max-width: 25em;
+}
+
+#palauteInput{
+    color:blueviolet;
+    width: 60%;
+    font-size: small;
+    padding: 10px;
+}
+.palauteButton{
+    background-color: #FFFFFF;
+    width: 80px;
+    font-size: small;
+    margin-left: 10px;
+    padding: 10px;
+    vertical-align: super;
+    border-radius: 8px;
+    border: 1px solid;
+}
+.palauteTextArea{
+    width: 99%;
+    max-width: 900px;
+}
+.palauteContainer{
+    margin-left: 1vw;
+}
+.palauteContainer p{
+    max-width: 900px;
+}
+.palauteTable{
+    background-color: rgb(242, 242, 242);
+    table-layout: fixed;
+    width: 100%;
+}
+.palauteHeader{
+    background-color: rgb(79,129,189);
+    color:rgb(255, 255, 255);
+    text-align: center;
+}
+.palauteSubHeader{
+    background-color: rgb(219,229,241);
+    text-align: center;
+}
+.palauteNumbers{
+    font-weight: 600;
+    text-align: center;
+}
+.opinnotTd {
+    width: 80px;
+}
+.opinnotTdAihe{
+    width: 80px;
+    font-size: smaller;
+    word-wrap: break-word;
+}
+
+@media (max-width: 800px) {
+        .occasionTable {
+            table-layout: fixed;
+            width: 100%;
+        }
+        .supergroups-container {
+            margin-top: 100px;
+        }
+        .occasionCol {
+            align-items: center;
+        }
+        .occasionCol input {
+            max-width: 80%
+        }
+        #upperTd {
+            border-bottom: 0px;
+        }
+        #lowerTd {
+            border-top: 0px;
+        }
+        .occasionAihe {
+            word-wrap: break-word;
+            padding-right: 0;
+        }
+        .kirjauspohja-h2 {
+            word-wrap: break-word;
+            padding-right: 0;
+        }
+        .occasionOhje {
+            word-wrap: break-word;
+        }
+        .settingsProgCol h2{
+            color: transparent;
+        }
+        body {
+            background: url("cool-background.png");
+            margin-top: 40px;
+        }
+        .auth-inner {
+            max-width: 270px;
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+        .students-container {
+            margin-top: 80px;
+        }
+        #aihe-col {
+            text-align: center;
+        }
+        .backbutton {
+            display: block;
+            background-color: rgb(248, 249, 250);
+            border-color: rgba(0, 0, 0, 0.1);
+            color: rgba(0, 0, 0, 0.5);
+        }
+        .backbutton svg {
+            width: 30px;
+            height: 25px;
+        }
+        .sessionCounterInfo{
+            display: none;
+        }
+        .counterWideview{
+            display: none;
+        }
+        .counterMobileview{
+            display: block;
+        }
+        .palauteSubHeader{
+            font-size: small;
+        }
+        .palauteNumbers{
+            font-size: smaller;
+        }
+        .ilmoitusText{
+            font-size: smaller;
+        }
+       
+}
+
+.displayinline {
+    display: inline;
+}
+
+.occasionAihe {
+    overflow: hidden;
+    max-width: 400px;
+}
+
+.buttonpadding {
+    margin: 10px;
+}
+
+.spinnermodel {
+    width: 7rem;
+    height: 7rem;
+    margin-top: 300px;
+}
+
+.occasionTable {
+    background-color: rgb(242, 242, 242);
+}
+
+.return-button {
+    width: 300px;
+}
+
+.card-header p {
+    margin-bottom: 0px;
+}
+
+.card-body {
+    margin: auto;
+}
+
+.lisäaihe-td {
+    border: none;
+}
+
+/*@@Deprecated,  use suoritettu_row ja ei_suoritettu_row, _accessible korvaa secondary variantin*/
+.suoritettu-row {
+    background-color: rgba(80, 210, 60, 0.5)
+}
+.eisuoritettu-row {
+    background-color: rgba(230, 90, 199, 0.5)
+}
+.secondarysuoritettu-row {
+    background-color: rgba(99, 108, 236, 0.5)
+}
+.secondaryeisuoritettu-row {
+    background-color: rgba(224, 189, 72, 0.5)
+}
+
+
+.bottom-td {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+
+.emojihomma{
+    font-size: 3rem;
+    margin-right: 10px;
+}
+.emojihommaChecked{
+    font-size: 4rem;
+    margin-right: 10px;
+}
+.emojitext{
+    text-align: center;
+    font-size: small;
+    border-radius: 8px;
+    margin: 3px;
+}
+
+.palauteRadios{
+    display: none;
+}
+
+.shareFeedbackContainer{
+    margin: 50px 0 50px 1vw;
+}
+.shareButtons{
+    margin-right: 20px;
+    margin-top: 20px;
+}
+
+.kirjauspohjatd {
+    width: 33.33%;
+    padding-top: 0;
+    padding-bottom: 0;
+    text-align: center
+}
+.pdfButton{
+    background-color: #17A2B8;
+    border: #FFFFFF;
+    color: #FFFFFF;
+    font-size: medium;
+    padding: 11px 10px 7px 10px;
+    margin:auto;
+    margin: 1px 10px;
+    border-radius: 10px;
+    text-align: center;
+
+}
+.pdfButton:hover{
+    background-color: #1c8191;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.link {
+    padding: 5;
+    font-size: large;
+    font-weight: 600;
+}
+
+
+
+.scienceForm {
+    width: 220px
+}
+
+.csv-input {
+    padding: 10px;
+    display: block;
+    margin: 15px auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+  }
+
+.settingsProgCol {
+    max-width: 250px;
+    vertical-align: center;
+    text-align: center;
+}
+
+.superGroupsCol {
+    max-width: 120px;
+    margin: 0px 10px 0px;
+}
+
+.superGroupRow {
+    margin-top: 20px;
+}
+
+.groupForm {
+    display: inline-block;
+}
+
+.superProCol {
+    max-width: 120px;
+    margin: 20px 80px 40px
+}
+
+.pienryhmä {
+    max-width: 200px;
+    margin: 20px 80px 40px
+}
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: left;
+  }
+  
+.auth-inner {
+    width: 450px;
+    margin: auto;
+    background: #ffffff;
+    box-shadow: 0px 14px 80px rgba(34, 35, 58, 0.2);
+    padding: 40px 55px 45px 55px;
+    border-radius: 15px;
+    transition: all .3s;
+}
+
+.progressFont {
+    font-size: 24px;
+    margin-top: -5px;
+}
+
+.ioicons {
+    width: 4rem;
+    height: 4rem;
+    margin-top: -5px;
+}
+
+.settingsProgCol h2 {
+    font-size: 4vmin;
+}
+
+.occasion-card {
+    -webkit-box-shadow: 7px 7px 28px 1px rgba(9,19,87,0.54);
+    -moz-box-shadow: 7px 7px 28px 1px rgba(9,19,87,0.54);
+    box-shadow: 7px 7px 28px 1px rgba(9,19,87,0.54);
+}
+
+.studentsBackground {
+    background-color: rgb(248,248,255);
+    margin-top: 30px;
+}
+
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    padding: 6px 0px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 0;
+    margin: 0 10px;
+}
+
+.cancel-button {
+    margin-top: 10px;
+}
+
+.edit-btn-circle {
+    width: 30px;
+    height: 30px;
+    padding: 6px 0px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 0;
+    margin: 0 3px;
+}
+
+.textCenter {
+    text-align: center;
+}
+
+.userTable {
+    background-color: rgba(250, 250, 250, 0.527);
+    height: 331.2px;
+    border-radius: 25px;
+}
+.colorTable{
+    background-color: rgba(250, 250, 250, 0.527);
+    height: 100px;
+    border-radius: 25px;
+    margin:15px;
+}
+.colorTable td{
+    width: 20%;
+}
+.colorButton{
+    font-size: medium;
+    width: 90px;
+    border-radius: 5px;
+    border: #6C757D;
+    background-color: #6C757D;
+    color: #FFFFFF;
+    padding: 8px;
+}
+.colorButton:hover{
+    background-color: #5a5f63;
+}
+
+.adminTable {
+    margin-top: 10px;
+    background-color: rgba(250, 250, 250, 0.527);
+    height: 331.2px;
+    border-radius: 25px;
+}
+
+#logoDiv {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.twoButtons {
+    margin: 0 8px;
+}
+
+.userTable td {
+    border: 0;
+    text-align: center;
+    vertical-align: middle;
+}
+
+#salasanaTable input {
+    width: 70%;
+    border: 0;
+    height: 37px;
+    background-color: rgb(255, 255, 255)
+}
+
+#studentName {
+    vertical-align: bottom;
+    font-weight: bold
+}

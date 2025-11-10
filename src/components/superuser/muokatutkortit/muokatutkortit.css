@@ -1,0 +1,37 @@
+.editedPageContainer{
+    margin-top: 100px;
+    /* margin-left: 1vw; */
+    margin: auto;
+    margin-top: 120px;
+    width: 97vw;
+    max-width: 1200px;
+}
+.editedCollector{
+    margin-bottom: 10px;
+}
+.editedInfo{
+    display: inline-block;
+    min-width: 28%;
+    margin-right: 10px;
+}
+.editedTextField{
+    width: 100%;
+}
+.editedInfoContainer{
+    border-bottom: ridge;
+    padding: 10px;
+}
+.editedInfoContainer:hover{
+    background-color: rgb(66, 70, 70);
+    cursor: pointer;
+}
+.editedMuokkausInfo{
+    border-bottom: ridge;
+    padding: 10px;
+}
+
+.bold{
+    font-weight: 600;
+    font-size: medium;
+    padding-top:5px;
+}

@@ -1,0 +1,88 @@
+.occasionCardStats_Full{
+    width:            100%;
+    height:           100%;
+    margin-top:       120px;
+    overflow:         hidden;
+}
+.occasionCardStats_MainContainer{
+    display:      block;
+    margin:       auto;
+    width:        100%;
+    min-height:   500px;
+    max-width:    1200px;
+    min-width:    300px;
+    padding:      1em;
+    overflow:     hidden;
+}
+.occasionCardStats_CardDetailedInfoContainer{
+    border: 3px solid rgba(0,0,0, .15);
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/*Bar chart*/
+.occasionCardStats_BarChartContainer{
+    /*width: 100%;*/
+    text-align: center;
+    margin: auto;
+    margin-top: 10px;
+    border: 3px solid rgba(0,0,0, .15);
+}
+
+.occasionCardStats_CardContent_TopicContainer{
+    
+    margin: auto;
+    padding: 10px;
+    width: 100%;
+}
+.occasionCardStats_CardContent_TaskDivider{
+    background: rgba(0,0,0,.15);
+    height: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+}
+.occasionCardStats_CardContent_TaskContainer{
+    
+    border-radius: 20px;
+    border: 3px solid rgba(0,0,0, .15);
+    margin: auto;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+}
+.occasionCardStats_CardContent_TasksBarChartContainer{
+    margin-top: 10px;
+    padding: 20px;
+    border-radius: 20px;
+}
+.occasionCardStats_CardContent_TaskTextContainer{
+    /*border-style: solid;*/
+    margin: auto;
+    
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 5px;
+}
+
+.occasionCardStats_CardContent_CardHeaderContainer{
+    text-align: center;
+}
+.occasionCardStats_CardContent_CardHeader{
+    font-size: 48px;    
+}
+.occasionCardStats_CardContent_TopicHeaderContainer{
+    
+    text-align: center;
+}
+.occasionCardStats_CardContent_TopicHeader{
+    font-size: 48px;
+}
+.occasionCardStats_CardContent_TaskText{
+    /*border-style: dashed;*/
+    /* background: red;*/
+    font-size: 22px;
+    background: #ffffff88;
+    padding: 10px;
+    border-radius: 20px;
+}

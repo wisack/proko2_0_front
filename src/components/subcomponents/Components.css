@@ -1,0 +1,46 @@
+.tabContainer{
+    width:            100%;
+    display:          grid;
+    margin:           auto;
+    margin-top:       10px;
+    background-color: #007baa55;
+}
+.tabContainer_SMALL{
+    grid-template-columns:repeat(1, 1fr);
+}
+.tabContainer_MEDIUM{
+    grid-template-columns:repeat(2, 1fr);
+}
+.tabContainer_LARGE{
+    grid-template-columns:repeat(4, 1fr);
+}
+.tabButton{
+    font-size:     small;
+    height:        2em;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+    border-radius: 0px;
+    border:        none;
+}
+.tabButtonText_small{
+    font-size: smaller;
+}
+.tabButtonText_normal{
+    font-size: small;
+}
+.tabButton:active{
+    outline: 0px;
+}
+.tabButton:enabled:hover{
+    transform: translateY(-2px);
+}
+.tabButton:disabled{
+}
+.nicerLoading_InlineLoading{
+    text-align: center;
+    font-size:  20px;
+}
+.nicerLoading_SpinnerIcon{
+    width:  7em;
+    height: 7em;
+}
