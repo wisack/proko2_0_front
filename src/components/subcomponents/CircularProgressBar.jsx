@@ -6,7 +6,6 @@ import {getTuntiRajat} from '../../services/plans'
 const CircularProgressBar = ({ occasions, styleInfo, language, trans, user }) => {
     const [maxTuutorointiHours, setMaxTuutorointiHours] = useState(0);
 
-    //console.log(user)
     useEffect(() => {
         const getHoursLimits = async () => {
             try {

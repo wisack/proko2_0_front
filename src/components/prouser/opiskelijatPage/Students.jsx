@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Container } from 'react-bootstrap'
 import Kirjauspohja from './Kirjauspohja'
-import Student from './Student' // Bugged component, not used currently
+import Student from './Student'
 import Loading from '../../subcomponents/Loading'
 import { connect } from 'react-redux'
 
@@ -35,17 +35,5 @@ const Students = ({ trans, ...props }) => {
 }
 
 export default Students
-/*
-const mapDispatchToProps = {
 
-}
-const mapStateToProps = (state) => {
-    return {
-        group: state.group
-    }
-}
-const connectedStudents = connect(mapStateToProps, mapDispatchToProps)(Students)
-
-export default connectedStudents
-*/
 

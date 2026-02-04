@@ -8,13 +8,12 @@ const getConfig = () => {
     return config.auth()
 }
 const getAll = () => {
-    console.log("Admin service get all");
+    
     const request = axios.get(baseUrl, getConfig())
     return request.then(response => response.data)
 }
 
 const getProgrammes = () => {
-    console.log("Admin service get all programmes");
     const request = axios.get(`${baseUrl}/programmes`, getConfig())
     return request.then(response => response.data)
 }
@@ -43,15 +42,6 @@ const removeAll = () => {
     return request.then(response => response.data)
 }
 
-/*
-//@For converting old db model to the new model
-//@REMOVE THIS
-const convertOldModelDataAndRemove = () =>{
-    const request = axios.post(`${baseUrl}/convert`, null, getConfig())
-    return request.then(response => response.data)
-}
-*/
-
 //Updates archives for groups and default cards
 const archiveCurrentGroups = () => {
     const request = axios.post(`${baseUrl}/archive`, null, getConfig())
@@ -62,9 +52,6 @@ const editPro = (user) => {
     const request = axios.put(`${baseUrl}/editpro`, user, getConfig())
     return request.then(response => response.data)
 }
-
-
-
 
 
 export default { getAll,

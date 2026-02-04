@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Container } from 'react-bootstrap'
 import SuunnitelmaPohja from './SuunnitelmaPohja'
-//import Koulutukset from './Koulutukset'
 import Loading from '../../subcomponents/Loading'
 import { connect } from 'react-redux'
 

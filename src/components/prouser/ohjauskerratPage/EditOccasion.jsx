@@ -85,8 +85,6 @@ const EditOccasion = ({ occasion, updateCard, trans, textFieldSizes, user }) => 
             date: startDate,
             ohjauspaikka: ohjauspaikka,
             ohjaustapa: ohjaustapa,
-            //if muokkaus has text then card will show to superuser as edited
-            //muokattu: ohjausMuokkaus === "" ? false : true,
             muokattu: isMuokattu,
             muokkaus: ohjausMuokkaus === "" ? "" : ohjausMuokkaus,
             user: occasion.user.id

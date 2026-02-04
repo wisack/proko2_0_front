@@ -69,7 +69,6 @@ const FileReader = ({ setAllUsers }) => {
             if (pienryhma.opiskelijat) {
                 pienryhma.opiskelijat = pienryhma.opiskelijat.split("/")
             } else {
-                // pienryhma.opiskelijat = ["SUPERPRO"] 
                 pienryhma.opiskelijat = []
 
             }
@@ -96,8 +95,6 @@ const FileReader = ({ setAllUsers }) => {
         event.preventDefault()
 
         const formUserName = (proname) => {
-            //  funktio hoitaa käyttäjänimen muodostamisen ja estää sivun kaatumisen siinä 
-            // erikoisessa tapauksessa että nimi on yksiosainen eikä tyyppiä Etunimi Sukunimi
             let name
             const nameArr = proname.split(" ")
             if (nameArr.length <= 1) {

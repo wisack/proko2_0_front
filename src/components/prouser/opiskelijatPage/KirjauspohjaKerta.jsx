@@ -22,7 +22,7 @@ const KirjauspohjaKerta = ({ kerta, trans, students }) => {
     }, [kerta?.aiheet])
 
    const conditionalHoursRender = () => {
-    if (kerta.kesto === 0 && kerta.sisallytysKesto === 0) { // both were set to 0 due to being sick and someone else did your group, show only "laskutetaan 0 h"..
+    if (kerta.kesto === 0 && kerta.sisallytysKesto === 0) { 
         return (<>{trans['hoursKesto']} <u>0</u>{" "}h <br />
         {trans['hoursSisallytysKesto']} <u>0</u> {" "}h</>);
     } else if (kerta.kesto !== 0 && kerta.sisallytysKesto !== 0) {

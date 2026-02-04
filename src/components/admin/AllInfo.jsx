@@ -56,18 +56,6 @@ const AllInfo = ({ allUsers, setAllUsers, isLoading }) => {
         }
     }
     
-    /*
-    //@Used to convert database models to new models
-    //@This should have no use case after 2022 since we will remove old model scema after
-    //@REMOVE THIS
-    const convertDatabase = () => {
-        const ok = window.confirm("Muuta vanha tietokanta mallin data uuteen")
-        if(ok){
-            adminService.convertOldModelDataAndRemove();
-        }
-    }
-    */
-    
     //@Used to archive current groups and cards
     const archiveDatabase = () => {
         const ok = window.confirm("Haluatko päivittää tietokannan arkiston?");

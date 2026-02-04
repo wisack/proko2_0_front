@@ -29,7 +29,6 @@ import {hsl_to_rgb,
         getColors_min_max,
         
         getBorderColors_good_ok_bad,
-        //getBorderColors_good_bad,
         getBorderColors_total_avg,
         getBorderColors_min_max,
 
@@ -120,7 +119,6 @@ const CardInfoPieChart = ({groups}) => {
                    result.oma,
             ],
             backgroundColor: getColors_good_ok_bad(),
-            //borderColor: getBorderColors_good_ok_bad(),
             borderWidth: pieBorderWidth,
         }]
     };
@@ -161,7 +159,6 @@ const ParticipationInfoPieChart = ({groups}) => {
         datasets: [{
             data: [participated, 100 - participated],
             backgroundColor: getColors_good_bad(),
-            //borderColor: getBorderColors_good_bad(),
             borderWidth: pieBorderWidth,
         }],
     };
@@ -202,8 +199,6 @@ const FeedbackInfoPieChart = ({groups}) => {
         datasets: [{
             data: [result.good, result.ok, result.needsimproving],
             backgroundColor: getColors_good_ok_bad(),
-            //borderColor: getBorderColors_good_ok_bad(),
-
             borderWidth: pieBorderWidth,
         }]
     }    
@@ -628,7 +623,6 @@ const GroupOverviewStatsView = () => {
     const [selectedSpecial, setSelectedSpecial] = useState("");
     const [allGroups, setAllGroups] = useState()
     
-    //const [groups, setGroups] = useReducer((state, action) => { return allGroups?.[selectedScience]?.filter((it) => it.role === "pro" || it.role === "kummi")}, undefined);
     const [isLoading, setIsLoading] = useState(false)
     const [groups, setGroups] = useState([])
     
@@ -668,9 +662,7 @@ const GroupOverviewStatsView = () => {
     }, [dispatch, globalArchive, allGroups, selectedYear]);
 
     useEffect(() => {
-        //setGroups(allGroups?.[selectedScience]?.filter((it) => it.role === "pro" || it.role === "kummi"));
         setGroups(allGroups?.[selectedScience]?.filter((it) => ((it.intScience === selectedSpecial && (it.role === "kummi" || it.role === "pro")))));
-        
     }, [allGroups, selectedScience, selectedSpecial])
 
     const resetSelection = () => {

@@ -25,7 +25,7 @@ const EditUser = ({ pro, allUsers, setAllUsers }) => {
         const editedUser = {
             ...user,
             name: editedname,
-            username: editedUsername.toLowerCase(), //@Login.js calls toLowerCase on username, so this also has to be lowercase if we want to login... H Peteri 2022
+            username: editedUsername.toLowerCase(), 
         }
 
         

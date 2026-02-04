@@ -14,14 +14,7 @@ export const getGroups = async () => {
         console.log(error)
     }
 }
- /*
-export const getRole = async () => {
-    try {
-        const role = await axios.get(baseurl, getConfig())
-        return groups.role
-    }
-}
-*/
+
 export const getExtras = async () => {
     try {
         const extras = await axios.get(baseUrl + "/extras", getConfig())

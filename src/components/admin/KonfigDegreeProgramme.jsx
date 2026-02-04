@@ -24,7 +24,6 @@ const addRow = (setState, state) => {
 };
 
 const removeRow = async (row, isInt) => {
-  console.log("id: ", row.id)
   if (row.id.startsWith("front")) {
     if (isInt) {
       setIntRows(intRows.filter(r => r.id !== row.id));

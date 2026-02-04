@@ -22,28 +22,3 @@ export const getFeedBackLink = async (id) => {
     return response.data
 }
 
-/*
-@@NOT USED. H Peteri 2022
-//DEPRECATE THIS
-export const getAllOccasions = () => {
-    try {
-        console.log("get all occasions");
-        const request = axios.get(baseUrl, getConfig())
-        return request.then(response => response.data)
-    } catch (error) {
-        console.log(error)
-    }
-}
-
-//DEPRECATE THIS
-export const getOneOccasion = (id) => {
-    try {
-        console.log("get occasion", id);
-
-        const request = axios.get(`${baseUrl}/${id}`, getConfig())
-        return request.then(response => response.data)
-    } catch (error) {
-        console.log(error)
-    }
-}
-*/

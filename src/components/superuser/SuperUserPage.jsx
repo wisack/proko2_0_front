@@ -50,7 +50,6 @@ const SuperUserPage = ({ user, supergroups, trans, textFieldSizes, othergroups }
         otherSciences.push(supergroups[0]?.science)
         setAllSciences(otherSciences)
         setShowScience(supergroups[0]?.science)
-        //setData(groupsData(supergroups.concat(othergroups)))
     }, [supergroups, othergroups])
 
     //handles bachelor science filtering in /pienryhmat and /oppilaat

@@ -5,17 +5,6 @@ const baseUrl = 'http://localhost:3001/api/koulutus'
 const getConfig = () => {
     return config.auth()
 }
-/*
-export const getPlans = async () => {
-    const response = await axios.get(baseUrl, getConfig())
-    return response.data
-}
-
-export const createPlans = async (plans) => {
-    const response = await axios.post(baseUrl, plans, getConfig())
-    return response.data
-}
-*/
 
 export const getFullText = async (selectedLanguage) => {
     const response = await axios.get(`${baseUrl}/fulltext`, { params: { selectedLanguage }, ...getConfig() })

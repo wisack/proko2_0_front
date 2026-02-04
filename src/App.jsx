@@ -10,25 +10,20 @@ import NavBar from './components/NavBar'
 import AdminPage from './components/admin/AdminPage'
 import SuperUserPage from './components/superuser/SuperUserPage'
 import { connect, useDispatch } from 'react-redux'
-//import { translator } from './utils/languages';
 import { translator2 } from './utils/languages';
 import UserPage from './components/prouser/UserPage';
 import { findOccasionToAutosave, getProRoles, handleScroll, throttle } from './utils/functions';
 import PalauteEN from './components/PalauteEN';
 import Palaute from './components/Palaute';
 import { updateCardRedux } from './reducers/groupReducer';
-//import { loadTranslations } from './utils/languages';
-//import { logDOM } from '@testing-library/react';
 const App = (group) => {
   const [user, setUser] = useState(null)
   const [, userOnPage] = useState(true)  // used for refreshing components when user returns from tabbing and keeping time accurate
   const [trans, setTranslator] = useState(user ? user.language : 'fi') //default language is Finnish
-  //const trans = translator(user ? user.language : 'fi') // default language is Finnish
   const { pathname } = useLocation()
   const alert = useAlert()
   const history = useHistory()
   const dispatch = useDispatch()
-  //const trans = await translator2(user ? user.language : 'fi')
   let time = storage.tokenTime()
   const TIMEOUT = 2500
   const textFieldSizes = {

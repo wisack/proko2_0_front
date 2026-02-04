@@ -3,7 +3,7 @@ import { countParticipation, countReturnedOccasions, lasnaOloLista, calcFeedBack
 import { v4 as uuidv4 } from 'uuid'
 import { Link } from 'react-router-dom'
 import { Table } from 'react-bootstrap'
-//import StudentsSuperPro from '../../prouser/opiskelijatPage/StudentsSuperPro';
+
 
 
 
@@ -77,7 +77,7 @@ const ProsStudents = ({ group, showStudents, trans }) => {
                 <div className="superproInfo">{trans['kestoSisallytysOhjauskerrat']}: {laskeSisallytysKertyma(group.occasions)} h</div>
                 <div className="superproInfo">{trans['Kortteja']} {trans['Yht']} {group.occasions.length}</div>
                 <Link to={`pdf/${group.id}`}><button className="btn btn-primary downloadPDF" onClick={(event) => {
-                    event.stopPropagation(); // Stop event propagation to parent div
+                    event.stopPropagation(); 
                     }}>{trans['Yhteenveto']}
                 </button> </Link>
             </div>

@@ -2,10 +2,7 @@
 import { Table } from 'react-bootstrap'
 import {tekstuaalinenPalaute} from '../../utils/config'
 const OccasionFeedBacks = ({ watch, palaute, trans }) => {
-    //tuutori näkee omat tekstuaaliset palautteensa kun on kommentoitu yli. 
-    //if (!watch) {
-    //    return null
-   // }
+
     if (!tekstuaalinenPalaute) {
         return null
     }

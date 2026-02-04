@@ -35,7 +35,7 @@ const OccasionEditor = ({ inputFields, setInputFields, trans, textFieldSizes, oc
                         {
                             aihe: '',
                             ohje: '',
-                            temp_id: `${new Date()}` //inputfields need a unique id, previously it index was used which obviously caused problems after a topic was removed. Maybe we should use an actual uuid but this seems to work as a quick fix.
+                            temp_id: `${new Date()}` 
                         }
                     ]
                 })

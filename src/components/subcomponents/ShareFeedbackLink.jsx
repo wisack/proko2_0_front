@@ -14,7 +14,7 @@ const ShareFeedbackLink = ({ occasion, trans, user }) => {
     const [palauteToken, setPalauteToken] = useState("")
     const time = useRef()
     new ClipboardJS(".palauteButton")
-    const baseUrl = process.env.NODE_ENV === "development" ? "http://localhost:5173/#/palaute/" : "https://proko.oulu.fi/#/palaute/"
+    const baseUrl = `${window.location.origin}/#/palaute/`
     
 
     const getLinkHandler = async (e) => {
@@ -31,7 +31,6 @@ const ShareFeedbackLink = ({ occasion, trans, user }) => {
             console.log(error);
         }
     }
-// <b>{palauteToken === "" ? trans["Voitpyytaa"] : '' + `: ${Math.round(time.current / 60)} min`}</b><br></br>
     return (
         <div className="shareFeedbackContainer">
             <b>{palauteToken === "" ? trans["Voitpyytaa"] : '' + ``}</b><br></br>

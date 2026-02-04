@@ -20,8 +20,6 @@ const Kirjauspohja = ({ occasions, trans, students, user }) => {
     const [suunnitelma, setSuunnitelma] = useState("");
     const punaviher = localStorage.getItem('colorscheme') === 'punaviher' ? true : false
     const [koulutukset, setKoulutukset] = useState([]);
-
-    //const [toteutuneetKoulutukset, setToteutuneetKoulutukset] = useState([])
     const [mainPage, setMainPage] = useState(true);
     const [suunnitelmatPage, setSuunnitelmatPage] = useState(false);
     const [koulutuksetPage, setKoulutuksetPage] = useState(false);
@@ -99,13 +97,11 @@ const Kirjauspohja = ({ occasions, trans, students, user }) => {
                 setKoulutusDuration(hours)
                 }
          }
-        //if (user) {
             setRenderUser(user.name)
             setRenderTutkinto(user.role==="kummi" ? user.intScience : user.science)
-            //if (user.role === 'pro') 
             getInfo()
         //}
-    },[user, trans])//kayttaja.name, kayttaja.science, kayttaja.special, trans])
+    },[user, trans])
 
     const popover = (
         <Popover id="popover-basic">

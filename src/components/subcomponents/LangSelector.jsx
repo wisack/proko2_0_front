@@ -1,16 +1,10 @@
 
 import { DropdownButton, Dropdown } from 'react-bootstrap'
-//import { translator } from '../../utils/languages';
 import { translator } from '../../utils/languages'
-//import { translator2 } from '../../utils/languages';
 
 const LangSelector = ({ user, langHandler }) => {
     const language = translator(user.language)
 
-/*
-const LangSelector = async ({ user, langHandler }) => {
-    const language = await translator2(user.language)
-*/
     return (
         <div  >
             <DropdownButton
