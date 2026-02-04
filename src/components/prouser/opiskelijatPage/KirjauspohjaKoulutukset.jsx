@@ -1,6 +1,6 @@
 import { Table } from 'react-bootstrap';
 
-const KirjauspohjaKoulutukset = ({ koulutus }) => {
+const KirjauspohjaKoulutukset = ({ trans, koulutus }) => {
     const koulutusKertaAika = (koulutus.actualizedBilling / 60).toFixed(2)
     const koulutusKerta = koulutus.tapahtuma
     const maxAika = koulutus.laskutus
@@ -12,8 +12,8 @@ const KirjauspohjaKoulutukset = ({ koulutus }) => {
                 <tbody>
                     <tr>
                         
-                        <td className="kirjauspohjatd" style={{ padding: 0 }}>Koulutuksen toteutunut kesto</td>
-                        <td className="kirjauspohjatd" style={{ padding: 0 }}>Koulutuksen maksimikesto</td>
+                        <td className="kirjauspohjatd" style={{ padding: 0 }}>{trans['ToteutunutKesto']}</td>
+                        <td className="kirjauspohjatd" style={{ padding: 0 }}>{trans['MaksimiKesto']}</td>
                     </tr>
                     <tr>
                         

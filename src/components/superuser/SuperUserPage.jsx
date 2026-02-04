@@ -17,7 +17,6 @@ import { useDispatch } from 'react-redux'
 import EditedPage from './muokatutkortit/EditedPage.jsx'
 import Special from './Special/Special.jsx'
 import { getOtherGroups } from '../../reducers/otherGroupsReducer.js';
-//import { groupsData } from '../../utils/functions'
 import IlmoitusTaulu from '../ilmoitusTaulu/IlmoitusTaulu.jsx'
 import OccasionCardStatsView from "./occasionCardStats/OccasionCardStatsView.jsx"
 import GroupOverviewStatsView from "./groupOverview/GroupOverviewStatsView.jsx"
@@ -30,7 +29,7 @@ const SuperUserPage = ({ user, supergroups, trans, textFieldSizes, othergroups }
     const [showScience, setShowScience] = useState(supergroups[0]?.science)
     const [subGroup, setSubGroup] = useState("ALL")
     const dispatch = useDispatch()
-    //const [dataForVis, setData] = useState({}) //for datavisulization in special view
+
     useEffect(() => {
         dispatch(getSuperGroups())
         dispatch(getOtherGroups()) //other supergroups for dekaani view

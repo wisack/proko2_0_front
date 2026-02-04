@@ -13,7 +13,7 @@ const register = (user) => {
 }
 
 const update = (user) => {
-    const request = axios.put(`${baseUrl}/${user.token}`, user, getConfig())
+    const request = axios.put(`${baseUrl}`, user, getConfig())
     return request.then(response => response.data)
 }
 const changeLanguage = async (lang) => {

@@ -85,8 +85,8 @@ const renderTable = (state, setState, title, isInt) => (
     <thead>
         <tr>
         <th>#</th>
-        <th>Name</th>
-        <th>Remove</th>
+        <th>Tutkinto-ohjelma</th>
+        <th>Poista</th>
         </tr>
     </thead>
     <tbody>
@@ -107,7 +107,7 @@ const renderTable = (state, setState, title, isInt) => (
             size="sm"
             onClick={() => removeRow(row, isInt)}
             >
-            Remove
+            Poista
             </Button>
             </td>
         </tr>
@@ -117,7 +117,7 @@ const renderTable = (state, setState, title, isInt) => (
 
     <div className="d-flex gap-2">
     <Button variant="primary" onClick={() => addRow(setState, state)}>
-        Add Row
+        Lisää rivi
     </Button>
     </div>
 </div>
@@ -125,10 +125,10 @@ const renderTable = (state, setState, title, isInt) => (
 
 return (
 <div className="p-3">
-    {renderTable(rows, setRows, "Candidate programs", false)}
-    {renderTable(intRows, setIntRows, "International programs", true)}
+    {renderTable(rows, setRows, "Kotimaiset ohjelmat", false)}
+    {renderTable(intRows, setIntRows, "Kansainväliset ohjelmat", true)}
     <Button variant="success" onClick={saveRows}>
-    Save All
+    Tallenna 
     </Button>
 </div>
 );

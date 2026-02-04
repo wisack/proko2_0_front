@@ -53,6 +53,6 @@ export const setSuunnitelmatToggle = async (suunnitelmatToggle, role) => {
 }
 
 export const getSuunnitelmatToggle = async (role) => {
-    const response = await axios.get(`${baseUrl}/suunnitelmatToggle`, { params: { role }, ...getConfig() })
-    return response.data
-}
+  const response = await axios.get(`${baseUrl}/suunnitelmatToggle`, { params: { role }, ...getConfig() })
+  return response.data.suunnitelmatToggle;
+};

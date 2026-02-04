@@ -1,70 +1,64 @@
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import { Button, ButtonGroup } from 'react-bootstrap';
-import {setSuunnitelmatToggle} from '../../services/plans';
+import {setSuunnitelmatToggle, getSuunnitelmatToggle} from '../../services/plans';
+
 const KonfigFunctionality = ({}) => {
     const [billingOption, setBillingOption] = useState('');
-    const [planOption, setPlanOption] = useState('ok');
-    const [langSelection, setLangSelection] = useState("pro");
+    const [planOption, setPlanOption] = useState('');
+    const [langSelection, setLangSelection] = useState("fi");
+    const languageTarget = langSelection === "fi" ? "pro" : "kummi";
 
-    const handleToggleChange = async () => {
+    useEffect(() => {
+    const fetchToggle = async () => {
+        try {
+        const toggle = await getSuunnitelmatToggle(languageTarget);
+        setPlanOption(toggle ? "ok" : "ei");
+        } catch (error) {
+        console.error("Error fetching toggle:", error);
+        }
+    };
+
+    fetchToggle();
+    }, [langSelection, languageTarget]);
+
+    const handleSave = async () => {
+        
         let toggled;
         if (planOption === 'ok') {
             toggled = true;
         } else {
             toggled = false;
         }
+            
         try {
-            await setSuunnitelmatToggle(toggled, langSelection);
+            await setSuunnitelmatToggle(toggled, languageTarget);
+            alert('Tallennettu onnistuneesti');
         } catch (error) {
-            console.error("Error updating toggle:", error);
+            alert("Virhe tallennettaessa: " + error.message);
         }
     };
 
     return (
         <div className="collisionContainer">
-
             <div className="d-flex justify-content-center mt-3">
-            <ButtonGroup>
-            <Button
-                variant={langSelection === "en" ? "primary" : "outline-primary"}
-                onClick={() => setLangSelection("kummi")}
-            >
-                English
-            </Button>
-            <Button
-                variant={langSelection === "fi" ? "primary" : "outline-primary"}
-                onClick={() => setLangSelection("pro")}
-            >
-                Suomi
-            </Button>
-            </ButtonGroup>
-        </div> 
-            <div className="configOptions">
-                <h2>Laskutus/Sisällytys</h2>
-                <div className="configRow">
-                    <select
-                        className="form-select"
-                        value={billingOption}
-                        onChange={(e) => setBillingOption(e.target.value)}
-                    >
-                        <option value="ei">Poista laskutustiedot käytöstä</option>
-                        <option value="sisallytys">Käytä laskutusta ja sisällytystä</option>
-                        <option value="laskutus">Käytä vain laskutustietoa (poista sisällytys)</option>
-                    </select>
-                    <div></div>
-                    
-                    <div className="imageSection">
-                        <img
-                            src="/billing_inclusion_en.png"
-                            alt="Laskutus ja sisällytys"
-                            className="config-Image"
-                        />
-                        <p className="config-text">
-                            <b>Bold</b>. Simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s...
-                        </p>
-                    </div>
-                </div>
+              <ButtonGroup>
+                <Button
+                  variant={langSelection === "en" ? "primary" : "outline-primary"}
+                  onClick={() => setLangSelection("en")}
+                >
+                  English
+                </Button>
+                <Button
+                  variant={langSelection === "fi" ? "primary" : "outline-primary"}
+                  onClick={() => setLangSelection("fi")}
+                >
+                  Suomi
+                </Button>
+              </ButtonGroup>
+            </div> 
 
+            <div className="configOptions">
+              
                 <h2>Koulutukset ja suunnitelmat</h2>
                 <div className="configRow">
                     <select
@@ -77,16 +71,17 @@ const KonfigFunctionality = ({}) => {
                     </select>
                     <div className="imageSection">
                         <img
-                            src="/billing_inclusion_en.png"
-                            alt="Laskutus ja sisällytys"
+                            src="/koulutussivu.png"
+                            alt="Koulutukset-sivu"
                             className="config-Image"
                         />
                         <p className="config-text">
-                            <b>Bold</b>. Simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s...
+                            <b> Tämän sivun käytöstä poistaminen tarkoittaa, ettei tuutoreille näytetä sivua missä merkataan käydyt tuutorointikoulutukset sekä suunnitelmapäiväkirja. Eli Koulutukset ja suunnitelmat -välilehdellä merkattuja koulutuksia ei käytetä, eikä myöskään kyseiselle sivulle kirjoitettua ohjetekstiä näytetä.
+                                Lisäksi tämän sivun käytöstä poistaminen poistaa näiden tietojen näyttämisen Yhteenveto-sivulla ja PDF-raportissa.</b>
                         </p>
                     </div>
                 </div>
-                <Button onClick={handleToggleChange}>Tallenna valinnat</Button>
+                <Button onClick={handleSave}>Tallenna valinnat</Button>
             </div>
             
         </div>

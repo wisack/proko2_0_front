@@ -18,7 +18,7 @@ const NavBar = ({ user, handleLogout, handleRefresh, tokenTime, langHandler, tra
         const fetchToggle = async () => {
             try {
                 const toggle = await getSuunnitelmatToggle(user.role)
-                setKoulutuksetToggle(toggle.suunnitelmatToggle)
+                setKoulutuksetToggle(toggle)
             } catch (error) {
                 console.error('Error fetching suunnitelmat toggle:', error)
             }

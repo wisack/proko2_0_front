@@ -103,18 +103,3 @@ const Konfiguraatio = ({user, trans }) => {
 }
 
 export default Konfiguraatio
-
-/*
-            
-          
-            <div className="configOptions">
-            <h2>Koulutukset ja suunnitelmat</h2>
-
-            <select className="form-select" value={planOption} onChange={(e) => setPlanOption(e.target.value)}>
-                <option value="">Poista koulutukset ja suunnitelmat käytöstä</option>
-                <option value="sisällytys">Käytä vain koulutustietoa</option>
-                <option value="laskutus">Käytä vain suunnitelmatietoa (poista koulutukset)</option>
-            </select>
-        </div>
-        
-        */

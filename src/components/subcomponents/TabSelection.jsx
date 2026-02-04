@@ -22,7 +22,8 @@ const TabSelection = ({tabs, setTabCallback, windowWidth, selectedTab}) => {
                     
                     return(<Button className="tabButton"
                                    onClick={e => {if(setTabCallback) setTabCallback(it, idx)}}
-                                   disabled={selectedTab === it}>
+                                   disabled={selectedTab === it}
+                                   key={idx}>
                                <p className={GetTabButtonTextStyle(tabText)}>
                                    {tabText}
                                </p>

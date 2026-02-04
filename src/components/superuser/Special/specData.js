@@ -45,28 +45,7 @@ const kertymaPerOhjaaja = (science) => {
     }
     return ((science.minuuttikertyma) / science.ryhmia)
 }
-// -----------------------------------
-/* 
-// @Remove this, Currently not used since we use getAllGroupInfoFromArchive(), which gets the same info but from archived data. 
-// this gets groupinfo from the current groups 
-export const getAllGroupInfo = (groupsdata) => {
-    const data = {
-        totalfeedback: 0,
-        totalMinutes: 0,
-        totalStudents: 0,
-        totalGroups: 0
-    }
-    for (let index = 0; index < groupsdata.length; index++) {
-        const science = groupsdata[index];
-        data.totalfeedback += science.palautteet
-        data.totalMinutes += science.minuuttikertyma
-        data.totalStudents += science.oppilaatYht
-        data.totalGroups += science.ryhmia
-    }
-    return data
-}
-*/
-//----------------------------------------
+
 export const occasionData = (scienceLabels, groupsdata) => ({
     labels: scienceLabels,
     datasets: [

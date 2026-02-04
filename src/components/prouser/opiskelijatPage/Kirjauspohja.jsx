@@ -35,7 +35,7 @@ const Kirjauspohja = ({ occasions, trans, students, user }) => {
         const fetchToggle = async () => {
             try {
                 const toggle = await getSuunnitelmatToggle(user.role)
-                setKoulutuksetToggle(toggle.suunnitelmatToggle)
+                setKoulutuksetToggle(toggle)
             } catch (error) {
                 console.error('Error fetching suunnitelmat toggle:', error)
             }
@@ -246,7 +246,7 @@ const Kirjauspohja = ({ occasions, trans, students, user }) => {
                         {koulutukset?.map((koulutus, index) => (
                             <tr key={`kirjauspohjaKoulutus~${index}`}>
                                 <td style={{ padding: "0 12px" }}>
-                                    <KirjauspohjaKoulutukset key={uuidv4()} koulutus={koulutus}/>
+                                    <KirjauspohjaKoulutukset key={uuidv4()} koulutus={koulutus} trans={trans}/>
                                 </td>
                             </tr>
                         )
