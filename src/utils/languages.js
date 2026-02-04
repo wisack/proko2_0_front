@@ -20,19 +20,25 @@ const translationStore = {
     fi: {language: 'fi'}
 }
 
+let translationPromise = null;
+
 export const translator = (lang) => {
   return translationStore[lang];
 };
 
 export const translator2 = async (lang) => {
-  const returned = await getTranslation();
-  for (const doc of returned) {
-    if (doc.language === 'en') {
-    translationStore['en'] = doc.translations
-  } else {
-    translationStore['fi'] = doc.translations;
+  if (!translationPromise) {
+    translationPromise = getTranslation().then(returned => {
+      if (returned) {
+        for (const doc of returned) {
+          translationStore[doc.language] = doc.translations;
+        }
+      }
+      return translationStore;
+    });
   }
-}
+  
+  await translationPromise;
   return translator(lang);
 };
 

@@ -48,7 +48,7 @@ const auth = () => {
         }
     }
     return {
-        headers: { Authorization: `bearer feikkipro` }
+        headers: {}
     }
 }
 

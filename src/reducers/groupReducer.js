@@ -18,7 +18,6 @@ const groupReducer = (state = [{ students: [] }], action) => {
         case 'CREATECARD':
             const newCard = action.data.newcard
             if (newCard) {
-                state.occasions.concat(newCard)
                 state = {
                     ...state,
                     occasions: state.occasions.concat(newCard)

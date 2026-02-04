@@ -5,7 +5,7 @@ const superGroupsReducer = (state = [], action) => {
         case 'start':
             const lista = action.data.supergroups
             if (lista) {
-                state = state.concat(lista)
+                state = lista
             }
             return state
         default:
