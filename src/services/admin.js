@@ -1,7 +1,6 @@
 
 import axios from 'axios'
-//const baseUrl = 'http://localhost:3001/api/admin'
-const baseUrl = 'http://localhost:3001/api/admin'
+const baseUrl = '/api/admin'
 import config from '../utils/config'
 
 const getConfig = () => {

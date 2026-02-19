@@ -1,6 +1,6 @@
 import axios from 'axios'
 import config from '../utils/config'
-const baseUrl = 'http://localhost:3001/api/koulutus'
+const baseUrl = '/api/koulutus'
 
 const getConfig = () => {
     return config.auth()

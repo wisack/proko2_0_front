@@ -1,5 +1,5 @@
 import axios from 'axios'
-const baseUrl = 'http://localhost:3001/api/ryhmat'
+const baseUrl = '/api/ryhmat'
 import config from '../utils/config'
 
 const getConfig = () => {

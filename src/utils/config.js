@@ -17,7 +17,7 @@ import storage from '../utils/storage'
 //Arvo: teksti, joka näytetään login ruudussa virhetilanteiden varalta
 //Sijainti: src/components/Login.jsx
 //Huomioitavaa Login.jsx tiedostosta. Tiedosto käyttää /src/ juuressa olevaa logo.png tiedostoa yliopiston logon näyttämiseen. Tarvittaessa korvaa logo omalla logollasi. 
-export const troubleshootingMessage =  `If you are having trouble while loggin in, please contact the person controlling the PROKO - application. (ASETA@oulu.fi).`;
+export const troubleshootingMessage =  `If you are having trouble while loggin in, please contact the person controlling the PROKO - application. (prokohallinta@oulu.fi).`;
 
 //Ohjauskorttien palautekomponentin uudelleenohjausosoite.
 //Arvo: osoite tuotannossa olevaan PROKO versioon.
