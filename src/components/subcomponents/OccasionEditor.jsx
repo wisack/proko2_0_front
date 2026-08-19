@@ -131,16 +131,16 @@ const OccasionEditor = ({ inputFields, setInputFields, trans, textFieldSizes, oc
                                     type="text"
                                     id={`alaotsikko${index}`}
                                     name="alaotsikko"
-                                    style={{ width: aihe.alaotsikko.length * 8 + 10, textAlign: "center", minWidth: 200, maxWidth: "95%" }}
-                                    value={aihe.alaotsikko}
+                                    style={{ width: (aihe.alaotsikko || '').length * 8 + 10, textAlign: "center", minWidth: 200, maxWidth: "95%" }}
+                                    value={aihe.alaotsikko || ''}
                                     onChange={event => handleInputChange(index, event)}
                                 />
                             </td>
                         </tr>
-                        {aihe?.aiheet.map((aihe, j) =>
-                            <tr key={`${aihe.id ? aihe.id : aihe.temp_id}-${j}`}>
+                        {aihe?.aiheet.map((task, j) =>
+                            <tr key={`${task.id ? task.id : task.temp_id}-${j}`}>
                                 <td>
-                                    <div className="textAreaCounter">{aihe.aihe.length} / {textFieldSizes.smallTextfield}</div>
+                                    <div className="textAreaCounter">{(task.aihe || '').length} / {textFieldSizes.smallTextfield}</div>
                                     <TextareaAutosize
                                         minRows={3}
                                         maxLength={textFieldSizes.smallTextfield}
@@ -148,12 +148,12 @@ const OccasionEditor = ({ inputFields, setInputFields, trans, textFieldSizes, oc
                                         type="text"
                                         id={`aihe${index}${j}`}
                                         name="aihe"
-                                        defaultValue={aihe.aihe}
+                                        value={task.aihe || ''}
                                         onChange={event => handleInputChange(index, event, j)}
                                     />
                                 </td>
                                 <td>
-                                    <div className="textAreaCounter">{aihe.ohje.length} / {textFieldSizes.mediumTextfield}</div>
+                                    <div className="textAreaCounter">{(task.ohje || '').length} / {textFieldSizes.mediumTextfield}</div>
                                     <TextareaAutosize
                                         minRows={3}
                                         maxLength={textFieldSizes.mediumTextfield}
@@ -161,7 +161,7 @@ const OccasionEditor = ({ inputFields, setInputFields, trans, textFieldSizes, oc
                                         type="text"
                                         id={`ohje${index}${j}`}
                                         name="ohje"
-                                        defaultValue={aihe.ohje}
+                                        value={task.ohje || ''}
                                         onChange={event => handleInputChange(index, event, j)}
                                     />
                                     <Button className="edit-btn-circle" variant={punaviher ? "warning" : "danger"} size="sm" onClick={() => poistaAihe(index, j)}><IoMdRemove /></Button>

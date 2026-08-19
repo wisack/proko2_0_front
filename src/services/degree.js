@@ -1,6 +1,6 @@
 import axios from 'axios'
 import config from '../utils/config'
-const baseUrl = '/api/degrees'
+const baseUrl = 'http://localhost:3001/api/degrees'
 
 const getConfig = () => {
     return config.auth()

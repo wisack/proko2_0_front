@@ -25,18 +25,23 @@ const SuunnitelmaPohja = ({ trans, user }) => {
     const punaviher = localStorage.getItem('colorscheme') === 'punaviher' ? true : false
     const quillRef = useRef(null);
 
-    useEffect (() => {
-        const getUser = async () => {
+    const refreshData = async () => {
+        try {
             const tulos = await refresh()
-            const totalLaskutus = tulos.koulutukset.reduce((sum, item) => sum + (item.actualizedBilling), 0);
+            const totalLaskutus = (tulos.koulutukset || []).reduce((sum, item) => sum + (item.actualizedBilling || 0), 0);
             const hours = Number((totalLaskutus / 60).toFixed(2));
             setTrainingDuration(hours)
-            setTunnit(tulos.koulutukset)
-            setDiary(tulos.suunnitelma)
-            setDiaryDuration(tulos.planning)
-        } 
-        getUser() 
-    }, [trainingDuration])
+            setTunnit(tulos.koulutukset || [])
+            setDiary(tulos.suunnitelma || '')
+            setDiaryDuration(tulos.planning || 0)
+        } catch (error) {
+            console.error("Error refreshing user data:", error)
+        }
+    }
+
+    useEffect (() => {
+        refreshData() 
+    }, [])
 
     useEffect(() => {
                 const fetchSavedText = async () => {
@@ -159,7 +164,15 @@ const SuunnitelmaPohja = ({ trans, user }) => {
                         {koulutukset.map((koulutus,index) => (
                             <tr key={`koulutus~${index}`}>
                                 <td style={{ padding: "0 12px" }}>
-                                    <KoulutusKerta user={user} indeksi={index} tunnit={tunnit} key={uuidv4()} kerta={koulutus} trans={trans} trainingDuration={trainingDuration} setTrainingDuration={setTrainingDuration}/>
+                                    <KoulutusKerta 
+                                        user={user} 
+                                        indeksi={index} 
+                                        tunnit={tunnit} 
+                                        key={koulutus._id || `koulutus~${index}`} 
+                                        kerta={koulutus} 
+                                        trans={trans} 
+                                        refreshData={refreshData}
+                                    />
                                 </td>
                             </tr>
                         )

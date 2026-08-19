@@ -1,5 +1,5 @@
 import axios from 'axios'
-const baseUrl = '/api/translations'
+const baseUrl = 'http://localhost:3001/api/translations'
 import config from '../utils/config'
 const getConfig = () => {
     return config.auth()

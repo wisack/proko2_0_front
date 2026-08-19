@@ -1,12 +1,28 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Logo from '../logo.png'
-import {troubleshootingMessage} from '../utils/config'
+import { troubleshootingMessage as defaultTroubleshootingMessage } from '../utils/config'
+import { getTroubleshootingMessage } from '../services/info'
 
 const Login = ({ handleLogin }) => {
     const [password, setPassword] = useState('')
     const [username, setUsername] = useState('')
+    const [troubleMessage, setTroubleMessage] = useState(defaultTroubleshootingMessage)
     const MAXTEXTFIELDLENGTH = 50
     let timeOutID
+
+    useEffect(() => {
+        const fetchMessage = async () => {
+            try {
+                const fetched = await getTroubleshootingMessage()
+                if (fetched) {
+                    setTroubleMessage(fetched)
+                }
+            } catch (error) {
+                console.error('Failed to fetch troubleshooting message for login page:', error)
+            }
+        }
+        fetchMessage()
+    }, [])
 
     const debounceLogin = (event, name, pass) => {
         event.preventDefault()
@@ -45,7 +61,7 @@ const Login = ({ handleLogin }) => {
 
                         <button type="submit" onClick={(event) => debounceLogin(event, username.toLowerCase(), password)} className="btn btn-primary btn-block">Login</button>
                         <div style={{ padding: 15, paddingBottom: 0 }}>
-                            <p>{troubleshootingMessage}</p>
+                            <p>{troubleMessage}</p>
                         </div>
                     </form>
                 </div>

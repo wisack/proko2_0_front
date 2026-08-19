@@ -1,6 +1,6 @@
 
 import axios from 'axios'
-const baseUrl = '/api/admin'
+const baseUrl = 'http://localhost:3001/api/admin'
 import config from '../utils/config'
 
 const getConfig = () => {
@@ -52,6 +52,41 @@ const editPro = (user) => {
     return request.then(response => response.data)
 }
 
+const getCards = () => {
+    const request = axios.get(`${baseUrl}/cards`, getConfig())
+    return request.then(response => response.data)
+}
+
+const createCardSet = (cardSet) => {
+    const request = axios.post(`${baseUrl}/cardsets`, cardSet, getConfig())
+    return request.then(response => response.data)
+}
+
+const createCard = (card) => {
+    const request = axios.post(`${baseUrl}/cards`, card, getConfig())
+    return request.then(response => response.data)
+}
+
+const updateCard = (card) => {
+    const request = axios.put(`${baseUrl}/cards/${card.id}`, card, getConfig())
+    return request.then(response => response.data)
+}
+
+const deleteCard = (id) => {
+    const request = axios.delete(`${baseUrl}/cards/${id}`, getConfig())
+    return request.then(response => response.data)
+}
+
+const getTroubleshootingMessage = () => {
+    const request = axios.get('http://localhost:3001/api/info/troubleshooting')
+    return request.then(response => response.data.troubleshootingMessage)
+}
+
+const updateTroubleshootingMessage = (troubleshootingMessage) => {
+    const request = axios.put('http://localhost:3001/api/info/troubleshooting', { troubleshootingMessage }, getConfig())
+    return request.then(response => response.data.troubleshootingMessage)
+}
+
 
 export default { getAll,
                  getProgrammes,
@@ -62,4 +97,11 @@ export default { getAll,
                  editPro,
                  speciality,
                  archiveCurrentGroups,
+                 getCards,
+                 createCardSet,
+                 createCard,
+                 updateCard,
+                 deleteCard,
+                 getTroubleshootingMessage,
+                 updateTroubleshootingMessage
                }

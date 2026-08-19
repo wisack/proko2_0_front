@@ -74,7 +74,7 @@ const AdminPage = ({ user, trans, textFieldSizes }) => {
                         <Collisions allUsers={allUsers} setAllUsers={setAllUsers}></Collisions>
                     </Route>
                     <Route path="/konfiguraatio">
-                        <Konfiguraatio user={user} trans={translations}></Konfiguraatio>
+                        <Konfiguraatio user={user} trans={translations} textFieldSizes={textFieldSizes}></Konfiguraatio>
                     </Route>
                     <Route path="/">
                         <AllInfo isLoading={isLoading} allUsers={allUsers} setAllUsers={setAllUsers} />
