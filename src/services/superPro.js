@@ -1,5 +1,6 @@
 import axios from 'axios'
-const baseUrl = 'http://localhost:3001/api/ryhmat'
+//for local operation set to http://localhost:3001/api/...
+const baseUrl = '/api/ryhmat'
 import config from '../utils/config'
 
 const getConfig = () => {

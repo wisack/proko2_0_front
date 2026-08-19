@@ -1,6 +1,9 @@
-
 import axios from 'axios'
-const baseUrl = 'http://localhost:3001/api/admin'
+//for local operation set to http://localhost:3001/api/...
+const baseUrl = '/api/admin'
+//change this to the correct url for the backend api as well with the baseUrl - notice different api endpoint
+const CHANGETHISTOO = '/api/info'
+
 import config from '../utils/config'
 
 const getConfig = () => {
@@ -78,12 +81,12 @@ const deleteCard = (id) => {
 }
 
 const getTroubleshootingMessage = () => {
-    const request = axios.get('http://localhost:3001/api/info/troubleshooting')
+    const request = axios.get(`${CHANGETHISTOO}/troubleshooting`)
     return request.then(response => response.data.troubleshootingMessage)
 }
 
 const updateTroubleshootingMessage = (troubleshootingMessage) => {
-    const request = axios.put('http://localhost:3001/api/info/troubleshooting', { troubleshootingMessage }, getConfig())
+    const request = axios.put(`${CHANGETHISTOO}/troubleshooting`, { troubleshootingMessage }, getConfig())
     return request.then(response => response.data.troubleshootingMessage)
 }
 

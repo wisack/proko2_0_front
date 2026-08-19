@@ -1,5 +1,6 @@
 import axios from 'axios'
-const baseUrl = 'http://localhost:3001/api/occasion'
+//for local operation set to http://localhost:3001/api/...
+const baseUrl = '/api/occasion'
 import config from '../utils/config'
 const getConfig = () => {
     return config.auth()
