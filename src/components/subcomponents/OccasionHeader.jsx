@@ -23,7 +23,7 @@ registerLocale('en-US', enGB)
 const OccasionHeader = ({ ohjauspaikka, watch, ohjaustapa, occasion, setOhjauspaikka, setOhjaustapa, startDate, setStartDate, trans, user }) => {
     const [customValue, setCustomValue] = useState('');
     const minDate = new Date();
-    minDate.setMonth(minDate.getMonth() - 5); //limit date to four months ago so statistics don't get too big with fake dates
+    minDate.setMonth(user.role === "pro" ? minDate.getMonth() - 5 : minDate.getMonth() - 11); //limit date to four months ago so statistics don't get too big with fake dates
 
     const tavat = getTavat()
     const fake = () => {

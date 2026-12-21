@@ -1,8 +1,9 @@
 import axios from 'axios'
 //for local operation set to http://localhost:3001/api/...
-const baseUrl = '/api/admin'
+//for server operation set to '/api/...'
+const baseUrl = 'http://localhost:3001/api/admin'
 //change this to the correct url for the backend api as well with the baseUrl - notice different api endpoint
-const CHANGETHISTOO = '/api/info'
+const CHANGETHISTOO = 'http://localhost:3001/api/info'
 
 import config from '../utils/config'
 

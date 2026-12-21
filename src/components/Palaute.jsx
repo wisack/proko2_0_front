@@ -3,6 +3,7 @@ import TextareaAutosize from 'react-textarea-autosize'
 import { giveFeedBack } from '../services/feedBack'
 import { useAlert } from 'react-alert'
 import {feedBackRedirect, epaAsiallinenKaytos} from '../utils/config'
+import { getPalauteId, getCookie, setCookie, FEEDBACK_COOKIE_MAX_AGE } from '../utils/cookieUtils'
 
 
 
@@ -27,20 +28,34 @@ const Palaute = ({ match }) => {
     const [given, setGiven] = useState(false)
     const alert = useAlert()
     const maxFeedBackLength = 1000
-    const timer = 1200  //link expires in 20min
+    const token = match?.params?.id
+    const palauteId = getPalauteId(token)
+    const cookieName = `feed_${palauteId}`
 
     useEffect(() => {
-        const feed = localStorage.getItem('feed')
-        if (feed) {
-            const oldFeedback = (Date.now() - parseInt(feed))
-            if (isNaN(oldFeedback) || Math.abs(oldFeedback) / 1000 > timer) {
-                setGiven(false)
-                localStorage.removeItem('feed')
-            } else {
-                setGiven(true)
-            }
+        // Clean legacy localStorage item if present
+        try { localStorage.removeItem('feed') } catch (e) {}
+
+        const isCookiePresent = Boolean(getCookie(cookieName))
+        if (isCookiePresent) {
+            setGiven(true)
+            setShow(false)
+        } else {
+            setGiven(false)
+            setShow(true)
         }
-    }, [])
+
+        // Check every 5s if cookie expired via native browser TTL while the page remains open
+        const interval = setInterval(() => {
+            const stillPresent = Boolean(getCookie(cookieName))
+            if (!stillPresent) {
+                setGiven(false)
+                setShow(true)
+            }
+        }, 5000)
+
+        return () => clearInterval(interval)
+    }, [cookieName])
 
 
     const clearText = () => {
@@ -54,31 +69,35 @@ const Palaute = ({ match }) => {
     
     const handleSubmit = async () => {
         const TIMEOUT = 2000    
-        if (given) {
+        if (given || getCookie(cookieName)) {
             setTimeout(() => {
                 alert.show("Olet jo antanut palautetta", { type: "error", timeout: TIMEOUT })
             }, 1000)
-        } else {
-            localStorage.setItem('feed', Date.now())
-            const body = {
-                needsimproving: arvio === text1 ? true : false,
-                ok: arvio === text2 ? true : false,
-                good: arvio === text3 ? true : false,
-                text: palaute
-            }
-            try {
-                const token = match.params.id
-                const config = {
-                    headers: { feedbackauth: `feedbackauth ${token}` }
-                }
-                await giveFeedBack(body, config)
-                alert.show("Palautettu", { type: "success", timeout: TIMEOUT })
-            } catch (exception) {
-                alert.show("Linkki on vanhentunut tai olet jo antanut palautteesi", { type: "error", timeout: TIMEOUT })
-            }
+            setShow(false)
+            return
         }
-        setShow(false)
-        clearText()
+
+        const body = {
+            needsimproving: arvio === text1 ? true : false,
+            ok: arvio === text2 ? true : false,
+            good: arvio === text3 ? true : false,
+            text: palaute
+        }
+        try {
+            const config = {
+                headers: { feedbackauth: `feedbackauth ${token}` }
+            }
+            await giveFeedBack(body, config)
+            setCookie(cookieName, 'submitted', FEEDBACK_COOKIE_MAX_AGE)
+            setGiven(true)
+            setShow(false)
+            clearText()
+            alert.show("Palautettu", { type: "success", timeout: TIMEOUT })
+        } catch (exception) {
+            setShow(false)
+            clearText()
+            alert.show("Linkki on vanhentunut tai olet jo antanut palautteesi", { type: "error", timeout: TIMEOUT })
+        }
         
     }
     
@@ -120,3 +139,4 @@ const Palaute = ({ match }) => {
 }
 
 export default Palaute
+

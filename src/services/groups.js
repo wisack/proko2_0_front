@@ -1,6 +1,7 @@
 import axios from 'axios'
 //for local operation set to http://localhost:3001/api/...
-const baseUrl = '/api/group'
+//for server operation set to '/api/...'
+const baseUrl = 'http://localhost:3001/api/group'
 import config from '../utils/config'
 const getConfig = () => {
     return config.auth()

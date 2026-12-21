@@ -16,6 +16,7 @@ import storage from '../utils/storage'
 //Login ruudun ongelman ilmoitus.
 //Arvo: teksti, joka näytetään login ruudussa virhetilanteiden varalta
 //Sijainti: src/components/Login.jsx
+//Hallinta: admin-paneelin käännökset
 //Huomioitavaa Login.jsx tiedostosta. Tiedosto käyttää /src/ juuressa olevaa logo.png tiedostoa yliopiston logon näyttämiseen. Tarvittaessa korvaa logo omalla logollasi. 
 export const troubleshootingMessage =  `If you are having trouble while loggin in, please contact the person controlling the PROKO - application. (ADDRESS).`;
 
@@ -25,7 +26,7 @@ export const troubleshootingMessage =  `If you are having trouble while loggin i
 //Ohje: korvaa uudelleenohjaus osoite tarvittaessa omalla PROKO - järjestelmän osoitteella..
 export const feedBackRedirect = `https://oulu.fi/fi`;
 
-//Palautekomponentin epäasiallinen käytös.pdf näyttämiselle optio. Dokumentti kuuluu oulun yliopistolle.
+//Palautekomponentin epäasiallinen käytös.pdf näyttämiselle optio. Dokumentti kuuluu Oulun yliopistolle.
 //Arvo: true tai false. true näyttää linkin, false ei näytä linkkiä.
 //Sijainti: src/components/Palaute.jsx
 export const epaAsiallinenKaytos = true;

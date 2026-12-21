@@ -180,7 +180,7 @@ const SuunnitelmaPohja = ({ trans, user }) => {
                     </tbody>
                 </Table>
                 <Row>{" "}</Row>
-                <b style={{marginLeft: "25px"}}>{trans['SuunnitelmaPaivakirja']}</b>
+                <b style={{marginLeft: "13px"}}>{trans['SuunnitelmaPaivakirja']}</b>
                     <SuunnitelmaKerta diary={diary} setDiary={setDiary} diaryDuration={diaryDuration} setDiaryDuration={setDiaryDuration}  key={uuidv4} trans={trans}/>
 
             </div>
